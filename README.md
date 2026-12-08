@@ -1,0 +1,1 @@
+# UAS-StrukturData_Stecu-Stecu-Ga-Minaj-SSGM-
