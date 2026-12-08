@@ -54,4 +54,4 @@ FastTrack Logistics
 
 ## Video Presentasi
 
-Link YouTube: **(isi link video presentasi di sini)**
+Link YouTube: https://youtu.be/ZOd12j3oX0o?si=7Site1b5IsZSzq-0

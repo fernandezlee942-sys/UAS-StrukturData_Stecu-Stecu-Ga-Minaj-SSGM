@@ -1,7 +1,7 @@
 #include <iostream>
 #include <string>
 #include <cctype>
-#include <cstdlib> // biar bisa system("pause") sama system("cls")
+#include <cstdlib>
 #include <vector>
 #include <climits>
 #include <queue>
@@ -390,6 +390,7 @@ public:
 
         for (int i = 0; i < V; i++) {
             dist[i] = INT_MAX;
+            // cctype
             prev[i] = -1;
             selesai[i] = false;
         }
@@ -458,6 +459,7 @@ public:
             while (parent[v] != v) {
                 v = parent[v];
             }
+            //jika u !=v maka graf tidka membentuk siklus
             if (u != v) {
                 cout << e.src << " - " << e.dest << " : " << e.weight << endl;
                 totalWeight += e.weight;
@@ -560,6 +562,7 @@ void bangunGraf(Graph &graph) {
     graph.addEdge(6, 9, 3);
     graph.addEdge(7, 8, 2);
     graph.addEdge(8, 9, 6);
+    // src, des, weight
 }
 
 void fitur1(Item Items[], int n) {
@@ -814,7 +817,7 @@ int main() {
     bool keluar = false;
     while (!keluar) {
         cout << endl;
-        cout << "===== FastTrack Logistics =====" << endl;
+        cout << "FastTrack Logistics" << endl;
         cout << "1. Urutkan Daftar Paket" << endl;
         cout << "2. Cari Paket Berdasarkan ID (Hash)" << endl;
         cout << "3. Cari Paket Berdasarkan Nama / Kategori / Rentang Biaya" << endl;
