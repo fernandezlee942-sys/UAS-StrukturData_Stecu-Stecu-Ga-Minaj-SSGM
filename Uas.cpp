@@ -1,7 +1,6 @@
 #include <iostream>
 #include <string>
 #include <cctype>
-#include <cstdlib> // biar bisa system("pause") sama system("cls")
 #include <vector>
 #include <climits>
 #include <queue>
