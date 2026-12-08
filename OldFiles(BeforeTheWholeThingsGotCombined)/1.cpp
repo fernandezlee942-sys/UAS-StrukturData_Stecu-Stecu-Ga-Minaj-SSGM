@@ -1,6 +1,5 @@
 #include <iostream>
 #include <string>
-#include <cstdlib> // biar bisa system("pause") sama system("cls")
 using namespace std;
 
 class Item{
