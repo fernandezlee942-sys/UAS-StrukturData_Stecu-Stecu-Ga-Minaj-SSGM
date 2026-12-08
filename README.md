@@ -20,8 +20,8 @@ Stecu Stecu Ga Minaj (SSGM)
 
 
 - Deskripsi program  
-idk what to put reminds me to fix it later
-
+Terminal-based application untuk perusahaan ekspedisi FastTrack Logistics. Aplikasi ini membantu admin gudang dalam mengelola daftar paket, melacak pengiriman, merencanakan rute kurir, hingga merancang jaringan distribusi antarkota secara efisien.
+Dibuat dengan kekuatan cinta dan persahabatan, soal tipe A
 
 - Link menuju video presentasi YouTube. 
 remind me to put the yt link later
