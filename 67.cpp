@@ -1,6 +1,5 @@
 #include <climits>
 #include <iostream>
-#include <algorithm>
 using namespace std;
 
 const int KAPASITAS = 100;
@@ -9,6 +8,15 @@ const int TARIF = 4000;
 struct Edge {
     int src, dest, weight;
 };
+
+void printPath(int prev[], int tujuan) {
+    if (prev[tujuan] == -1) {
+        cout << tujuan;
+        return;
+    }
+    printPath(prev, prev[tujuan]);
+    cout << " -> " << tujuan;
+}
 
 class Graph {
 private:
@@ -39,6 +47,7 @@ public:
             prev[i] = -1;
             selesai[i] = false;
         }
+
         dist[0] = 0;
 
         for (int i = 0; i < V; i++) {
@@ -65,33 +74,25 @@ public:
             }
         }
 
-        int rute[KAPASITAS];
-        int jumlah = 0;
-        for (int v = tujuan; v != -1; v = prev[v]) {
-            rute[jumlah] = v;
-            jumlah++;
-        }
-
         cout << "Rute: ";
-        for (int i = jumlah - 1; i >= 0; i--) {
-            cout << rute[i];
-            if (i != 0) {
-                cout << " -> ";
-            }
-        }
+        printPath(prev, tujuan);
         cout << endl;
         cout << "Jarak: " << dist[tujuan] << " km" << endl;
         cout << "Ongkos: Rp " << dist[tujuan] * TARIF << endl;
     }
 
     void kruskal() {
-        sort(edges, edges + jumlahEdge,
-             [](Edge a, Edge b) {
-                 return a.weight < b.weight;
-             });
+        for (int i = 0; i < jumlahEdge - 1; i++) {
+            for (int j = 0; j < jumlahEdge - 1 - i; j++) {
+                if (edges[j].weight > edges[j + 1].weight) {
+                    Edge sementara = edges[j];
+                    edges[j] = edges[j + 1];
+                    edges[j + 1] = sementara;
+                }
+            }
+        }
 
         int parent[KAPASITAS];
-
         for (int i = 0; i < V; i++) {
             parent[i] = i;
         }
@@ -100,7 +101,6 @@ public:
         int edgeCount = 0;
 
         cout << "Edge pada MST:" << endl;
-
         for (int i = 0; i < jumlahEdge; i++) {
             Edge e = edges[i];
             int u = e.src;
@@ -109,29 +109,24 @@ public:
             while (parent[u] != u) {
                 u = parent[u];
             }
-
             while (parent[v] != v) {
                 v = parent[v];
             }
-
             if (u != v) {
-                cout << e.src << " - " << e.dest
-                     << " : " << e.weight << endl;
-
+                cout << e.src << " - " << e.dest << " : " << e.weight << endl;
                 totalWeight += e.weight;
                 parent[u] = v;
                 edgeCount++;
-
                 if (edgeCount == V - 1) {
                     break;
                 }
             }
         }
-
         if (edgeCount == V - 1) {
             cout << "Total Bobot MST: " << totalWeight << endl;
             cout << "Perkiraan biaya operasional: Rp" << totalWeight * TARIF << endl;
-        } else {
+        }
+        else {
             cout << "Graf tidak terhubung!" << endl;
         }
     }
@@ -139,7 +134,6 @@ public:
 
 int main() {
     Graph graph(10);
-
     graph.addEdge(0, 1, 4);
     graph.addEdge(0, 2, 6);
     graph.addEdge(0, 3, 5);
@@ -174,9 +168,11 @@ int main() {
         }
 
         graph.rutePendek(tujuan);
-    } else if (pilihan == 2) {
+    }
+    else if (pilihan == 2) {
         graph.kruskal();
-    } else {
+    }
+    else {
         cout << "Pilihan tidak valid" << endl;
     }
 
